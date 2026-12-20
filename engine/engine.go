@@ -37,6 +37,7 @@ type Grid struct {
 
 type Engine struct {
 	grid * Grid // visual effect, plot first
+	PieceContainer *pc.Container
 	scWidth int32
 	scHeight int32
 	vScWidht int32
@@ -59,7 +60,10 @@ func NewGameEngine() *Engine{
 		scHeight: RHeight,
 		vScWidht: RWidth/int32(pc.BlockWidth),
 		vScHeight: RHeight/int32(pc.BlockWidth),
+		PieceContainer: pc.NewContainer(),
 	}
+
+	engine.PieceContainer.InsertPiece(pc.NewSquare(), 2, 2)
 
 	return engine
 }
@@ -71,4 +75,8 @@ func (eng * Engine) GetVirtualDim() (int32, int32) {
 
 func (eng *Engine) GetGrid() *Grid {
 	return eng.grid
+}
+
+func (eng *Engine) GetPieceContainer() *pc.Container {
+	return eng.PieceContainer
 }

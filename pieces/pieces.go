@@ -19,24 +19,34 @@ const (
 )
 
 type UnitBlock struct {
-	X float32
-	Y float32
+	Occupied bool // false -> empty space
+	X float32 // maybe useless. virtual inside grid space
+	Y float32 // maybe useless. virtual inside grid space
 	Color rl.Color
+	BorderColor rl.Color
 }
 
 
-type UniversalBlock interface {
+type UniversalPiece interface {
 
 	RotateClockwise() 
 	RotateCounterclockwise()
+	GetPieces() []UnitBlock
 }
 
 // generates a sequence of unit blocks of the same color based on a slice of positions
-func NewUnitBlockSequence(color rl.Color , positions ...rl.Vector2) []UnitBlock {
+func NewUnitBlockSequence(color, borderColor rl.Color , positions ...rl.Vector2) []UnitBlock {
 	unBlocks := make([]UnitBlock, 0)
 	
 	for _, pos := range positions {
-		unBlocks = append(unBlocks, UnitBlock{pos.X, pos.Y, color})
+		unBlocks = append(unBlocks, 
+			UnitBlock{
+				true, 
+				pos.X, 
+				pos.Y, 
+				color,
+				borderColor,
+			})
 	}
 
 	return unBlocks

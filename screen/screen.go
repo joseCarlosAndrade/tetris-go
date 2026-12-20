@@ -1,6 +1,7 @@
 package screen
 
 import (
+
 	rl "github.com/gen2brain/raylib-go/raylib"
 	eng "github.com/joseCarlosAndrade/tetris-go/engine"
 	pc "github.com/joseCarlosAndrade/tetris-go/pieces"
@@ -15,13 +16,19 @@ import (
 
 type Screen struct {
 	Engine *eng.Engine
+	VWidth int32
+	VHeight int32
 }
 
 func NewScreen() *Screen {
+	eng := eng.NewGameEngine()
+	virtualWidht, virtualHeight := eng.GetVirtualDim()
 
 	return &Screen{
 
-		Engine: eng.NewGameEngine(),
+		Engine: eng,
+		VWidth: virtualWidht,
+		VHeight: virtualHeight,
 	}
 }
 
@@ -47,47 +54,33 @@ func (s *Screen) StartGame() {
 
 		rl.ClearBackground(rl.Black)
 
-		
-		virtualWidht, virtualHeight := s.Engine.GetVirtualDim()
-
 		// draw debug grid
-		s.drawDebugGrid(virtualHeight, virtualWidht)
+		s.drawDebugGrid()
 
 		// draw actual grid
-		s.drawGrid(virtualHeight, virtualWidht)
+		s.drawGrid()
 
 		// draw pieces
+		s.drawContainerPieces()
 
 		// draw next piece container and piece
 
-		// // rl.DrawRectangle(50, 50, 20, 20, rl.White)
-		// // rl.DrawRectangleLinesEx(rec, 10, rl.Red)
-		// rec := rl.NewRectangle(40, 40, 20, 20)
-
-		// for _ = range 20 {
-		// 	for _ = range 10 {
-		// 		rec.X += float32(20)
-		// 		rl.DrawRectangleRoundedLinesEx(rec, 0.5, 20, 0.7, rl.Red)
-
-		// 	}
-
-		// 	rec.X = 40
-		// 	rec.Y += 20
-
-		// }
 
 		rl.EndDrawing()
 
 	}
 }
 
-func (s *Screen) drawDebugGrid(vWidht, vHeight int32) {
+func (s *Screen) drawDebugGrid() {
 	// // rl.DrawRectangle(50, 50, 20, 20, rl.White)
 	// rl.DrawRectangleLinesEx(rec, 10, rl.Red)
+
+	vWidht, vHeight := s.VWidth, s.VHeight
+
 	rec := rl.NewRectangle(0, 0, pc.BlockWidth, pc.BlockWidth)
 
-	for _ = range vHeight {
-		for _ = range vWidht {
+	for range vHeight {
+		for range vWidht {
 			rl.DrawRectangleRoundedLinesEx(
 				rec, 
 				pc.BlockRoundess, 
@@ -105,23 +98,64 @@ func (s *Screen) drawDebugGrid(vWidht, vHeight int32) {
 	}
 }
 
-func (s * Screen) drawGrid(vWidht, vHeight int32) {
+func (s * Screen) drawGrid() {
 
 	vx0 := s.Engine.GetGrid().VX0*pc.BlockWidth
 	vy0 := s.Engine.GetGrid().VY0*pc.BlockWidth
-	gridW := int32(s.Engine.GetGrid().VWidth)
-	gridH := int32(s.Engine.GetGrid().VHeight)
+	gridW := int(s.Engine.GetGrid().VWidth)
+	gridH := int(s.Engine.GetGrid().VHeight)
 
 	rec := rl.NewRectangle(vx0, vy0, pc.BlockWidth, pc.BlockWidth)
 
-	for _ = range gridH {
-		for _ = range gridW {
+	for  range gridH {
+		for  range gridW {
 			rl.DrawRectangleRoundedLinesEx(
 				rec, 
 				pc.BlockRoundess, 
 				pc.BlockRoundnessSegment, 
 				pc.BlockLineThickness, 
 				eng.GridColor)
+
+			rec.X += float32(pc.BlockWidth)
+
+		}
+
+		rec.X = s.Engine.GetGrid().VX0*pc.BlockWidth
+		rec.Y += pc.BlockWidth
+
+	}
+}
+
+func (s * Screen) drawContainerPieces() {
+
+	containerGrid := s.Engine.GetPieceContainer().Grid
+
+
+	vx0 := s.Engine.GetGrid().VX0*pc.BlockWidth
+	vy0 := s.Engine.GetGrid().VY0*pc.BlockWidth
+	gridW := int(s.Engine.GetGrid().VWidth)
+	gridH := int(s.Engine.GetGrid().VHeight)
+
+	rec := rl.NewRectangle(vx0, vy0, pc.BlockWidth, pc.BlockWidth)
+
+	for h := range gridH {
+		for w:= range gridW {
+			block := containerGrid[h][w]
+			if block.Occupied {
+				rl.DrawRectangleRounded(
+					rec, 
+					pc.BlockRoundess, 
+					pc.BlockRoundnessSegment, 
+					block.Color)
+				rl.DrawRectangleRoundedLinesEx(
+					rec, 
+					pc.BlockRoundess, 
+					pc.BlockRoundnessSegment-5, 
+					pc.BlockLineThickness+1,
+					block.BorderColor)
+			
+			}
+
 
 			rec.X += float32(pc.BlockWidth)
 

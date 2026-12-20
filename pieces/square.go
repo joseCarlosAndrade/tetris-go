@@ -19,6 +19,7 @@ const (
 
 var (
 	SquareColor = rl.Yellow
+	SquareBorderColor = rl.Orange
 )
 
 type SquareRotationConfig int32
@@ -29,14 +30,15 @@ type Square struct {
 }
 
 // new square with the initial position of the top left corner
-func NewSquare(x, y float32) *Square {
+func NewSquare() *Square {
 	
 	unSequence := NewUnitBlockSequence(
 		SquareColor, 
-		rl.NewVector2(x, y), 
-		rl.NewVector2(x+1, y), 
-		rl.NewVector2(x, y+1), 
-		rl.NewVector2(x+1, y+1))
+		SquareBorderColor,
+		rl.NewVector2(1, 0), 
+		rl.NewVector2(2, 0), 
+		rl.NewVector2(1, 1), 
+		rl.NewVector2(2, 1))
 
 	s := &Square{
 		Blocks: [4]UnitBlock(unSequence),
@@ -56,4 +58,12 @@ func (s *Square) RotateCounterclockwise() {
 	newRotation := ut.EuclideanModulo(int32(s.Rotation)-1, N_ROTATIONS_CONFIG)
 
 	s.Rotation =  SquareRotationConfig(newRotation) // (a%n + n) % n
+}
+
+func (s *Square) GetPieces() []UnitBlock {
+	r := make([]UnitBlock, len(s.Blocks))
+
+	copy(r, s.Blocks[:])
+
+	return r
 }
