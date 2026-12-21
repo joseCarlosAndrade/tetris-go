@@ -107,6 +107,6 @@ func (c * Container) InsertPiece(piece UniversalPiece, x, y int32) {
 	blocks := piece.GetPieces()
 
 	for _, block := range blocks {
-		c.Grid[y+int32(block.X)][x+int32(block.Y)] = block
+		c.Grid[y+int32(block.Y)][x+int32(block.X)] = block
 	}
 }

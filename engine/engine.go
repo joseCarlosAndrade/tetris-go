@@ -63,7 +63,7 @@ func NewGameEngine() *Engine{
 		PieceContainer: pc.NewContainer(),
 	}
 
-	engine.PieceContainer.InsertPiece(pc.NewSquare(), 2, 2)
+	engine.PieceContainer.InsertPiece(pc.NewT(), 2, 2)
 
 	return engine
 }

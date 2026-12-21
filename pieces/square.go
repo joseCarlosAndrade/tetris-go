@@ -8,12 +8,12 @@ import (
 
 const (
 
-	N_ROTATIONS_CONFIG int32 = 4
+	SQ_ROTATIONS_CONFIG int32 = 4
 
-	ROTATION_1 SquareRotationConfig = iota
-	ROTATION_2
-	ROTATION_3
-	ROTATION_4
+	SQ_ROTATION_1 RotationConfig = iota
+	SQ_ROTATION_2
+	SQ_ROTATION_3
+	SQ_ROTATION_4
 	
 )
 
@@ -22,11 +22,10 @@ var (
 	SquareBorderColor = rl.Orange
 )
 
-type SquareRotationConfig int32
 
 type Square struct {
 	Blocks [4]UnitBlock
-	Rotation  SquareRotationConfig
+	Rotation  RotationConfig
 }
 
 // new square with the initial position of the top left corner
@@ -42,22 +41,22 @@ func NewSquare() *Square {
 
 	s := &Square{
 		Blocks: [4]UnitBlock(unSequence),
-		Rotation: ROTATION_1,
+		Rotation: SQ_ROTATION_1,
 	}
 
 	return s
 }
 
 func (s *Square) RotateClockwise() {
-	newRotation := ut.EuclideanModulo(int32(s.Rotation)+1, N_ROTATIONS_CONFIG)
+	newRotation := ut.EuclideanModulo(int32(s.Rotation)+1, SQ_ROTATIONS_CONFIG)
 	
-	s.Rotation =  SquareRotationConfig(newRotation) // (a%n + n) % n
+	s.Rotation =  RotationConfig(newRotation) // (a%n + n) % n
 }
 
 func (s *Square) RotateCounterclockwise() {
-	newRotation := ut.EuclideanModulo(int32(s.Rotation)-1, N_ROTATIONS_CONFIG)
+	newRotation := ut.EuclideanModulo(int32(s.Rotation)-1, SQ_ROTATIONS_CONFIG)
 
-	s.Rotation =  SquareRotationConfig(newRotation) // (a%n + n) % n
+	s.Rotation =  RotationConfig(newRotation) // (a%n + n) % n
 }
 
 func (s *Square) GetPieces() []UnitBlock {
