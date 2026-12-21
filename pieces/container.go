@@ -114,3 +114,34 @@ func (c * Container) InsertPiece(piece UniversalPiece, x, y int32) {
 func (c * Container)ClearGrid() {
 	clear(c.Grid[:])
 }
+
+// ClearFullRows removes every completely occupied row, shifts rows above down,
+// and returns the number of cleared rows.
+func (c *Container) ClearFullRows() int {
+	cleared := 0
+	writeRow := len(c.Grid) - 1
+
+	for readRow := len(c.Grid) - 1; readRow >= 0; readRow-- {
+		full := true
+		for col := range c.Grid[readRow] {
+			if !c.Grid[readRow][col].Occupied {
+				full = false
+				break
+			}
+		}
+		if full {
+			cleared++
+			continue
+		}
+		if writeRow != readRow {
+			c.Grid[writeRow] = c.Grid[readRow]
+		}
+		writeRow--
+	}
+
+	for r := writeRow; r >= 0; r-- {
+		c.Grid[r] = [10]UnitBlock{}
+	}
+
+	return cleared
+}

@@ -49,7 +49,7 @@ func (eng *Engine) UpdateDebugPiecesShowcase() {
 	for _, entry := range eng.debugShowcase.entries {
 		entry.piece.RotateClockwise()
 	}
-	eng.renderDebugPiecesShowcase()
+	// eng.renderDebugPiecesShowcase()
 }
 
 func (eng *Engine) renderDebugPiecesShowcase() {
