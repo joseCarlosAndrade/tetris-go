@@ -110,3 +110,7 @@ func (c * Container) InsertPiece(piece UniversalPiece, x, y int32) {
 		c.Grid[y+int32(block.Y)][x+int32(block.X)] = block
 	}
 }
+
+func (c * Container)ClearGrid() {
+	clear(c.Grid[:])
+}

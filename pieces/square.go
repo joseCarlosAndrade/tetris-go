@@ -6,15 +6,13 @@ import (
 )
  
 
+const SQ_ROTATIONS_CONFIG int32 = 4
+
 const (
-
-	SQ_ROTATIONS_CONFIG int32 = 4
-
 	SQ_ROTATION_1 RotationConfig = iota
 	SQ_ROTATION_2
 	SQ_ROTATION_3
 	SQ_ROTATION_4
-	
 )
 
 var (

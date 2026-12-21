@@ -42,6 +42,7 @@ type Engine struct {
 	scHeight int32
 	vScWidht int32
 	vScHeight int32
+	debugShowcase *debugPiecesShowcase // DEBUG: remove with engine/debug_pieces.go
 }
 
 func NewGameEngine() *Engine{
@@ -63,7 +64,8 @@ func NewGameEngine() *Engine{
 		PieceContainer: pc.NewContainer(),
 	}
 
-	engine.PieceContainer.InsertPiece(pc.NewT(), 2, 2)
+	// DEBUG: remove with engine/debug_pieces.go
+	engine.initDebugPiecesShowcase()
 
 	return engine
 }

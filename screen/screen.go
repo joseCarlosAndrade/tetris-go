@@ -49,6 +49,8 @@ func (s *Screen) Exit() {
 
 func (s *Screen) StartGame() {
 	for !rl.WindowShouldClose() {
+		// DEBUG: remove with engine/debug_pieces.go
+		s.Engine.UpdateDebugPiecesShowcase()
 
 		rl.BeginDrawing()
 
